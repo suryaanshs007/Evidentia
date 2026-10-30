@@ -57,3 +57,6 @@ graphify-out/cache/last_query_stamp
 
 # generated handbook, kept local only
 EvidentiaHandbook.pdf
+
+#dont want to track my agent.md for now
+AGENTS.md 
