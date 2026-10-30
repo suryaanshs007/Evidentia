@@ -53,3 +53,7 @@ spring-boot-service/src/main/resources/application.properties
 graphify-out/.graphify_python
 graphify-out/.graphify_root
 graphify-out/cache/stat-index.json
+graphify-out/cache/last_query_stamp
+
+# generated handbook, kept local only
+EvidentiaHandbook.pdf
