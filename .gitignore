@@ -49,3 +49,7 @@ spring-boot-service/src/main/resources/application.properties
 .DS_Store
 
 ./spring-boot-service/node_modules
+# graphify: machine-specific local state
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/cache/stat-index.json

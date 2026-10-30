@@ -1,0 +1,446 @@
+{
+  "django-service/dashboard/__init__.py": {
+    "mtime": 1793383546.5489743,
+    "seen": 1793383884.9168901,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "django-service/dashboard/admin.py": {
+    "mtime": 1793383546.5490654,
+    "seen": 1793383884.916894,
+    "ast_hash": "e3dc717de887db03a015667a5fec59d8",
+    "semantic_hash": "e3dc717de887db03a015667a5fec59d8"
+  },
+  "django-service/dashboard/api_client.py": {
+    "mtime": 1793383546.5491724,
+    "seen": 1793383884.916895,
+    "ast_hash": "b306ea4eef51eaa553da69840b767ee9",
+    "semantic_hash": "b306ea4eef51eaa553da69840b767ee9"
+  },
+  "django-service/dashboard/apps.py": {
+    "mtime": 1793383546.549227,
+    "seen": 1793383884.916896,
+    "ast_hash": "5c4a396d48d808bf809b7ee3e881cd71",
+    "semantic_hash": "5c4a396d48d808bf809b7ee3e881cd71"
+  },
+  "django-service/dashboard/decorators.py": {
+    "mtime": 1793383546.5492873,
+    "seen": 1793383884.916896,
+    "ast_hash": "b768639b38b037c3c8730cc4f46efffa",
+    "semantic_hash": "b768639b38b037c3c8730cc4f46efffa"
+  },
+  "django-service/dashboard/migrations/__init__.py": {
+    "mtime": 1793383546.5493097,
+    "seen": 1793383884.916897,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "django-service/dashboard/models.py": {
+    "mtime": 1793383546.5493715,
+    "seen": 1793383884.916897,
+    "ast_hash": "8c4eb991c6dca757bdd77f539092e29b",
+    "semantic_hash": "8c4eb991c6dca757bdd77f539092e29b"
+  },
+  "django-service/dashboard/tests.py": {
+    "mtime": 1793383546.5553243,
+    "seen": 1793383884.916898,
+    "ast_hash": "465b7e9f69bfd158c850cdfbc7306818",
+    "semantic_hash": "465b7e9f69bfd158c850cdfbc7306818"
+  },
+  "django-service/dashboard/urls.py": {
+    "mtime": 1793383546.555379,
+    "seen": 1793383884.916898,
+    "ast_hash": "61dd67f8065c999ee7fec5e23a47421c",
+    "semantic_hash": "61dd67f8065c999ee7fec5e23a47421c"
+  },
+  "django-service/dashboard/views.py": {
+    "mtime": 1793383546.555486,
+    "seen": 1793383884.916899,
+    "ast_hash": "12df3049b41ebb4fb5e2fe0db10062da",
+    "semantic_hash": "12df3049b41ebb4fb5e2fe0db10062da"
+  },
+  "django-service/hermes/__init__.py": {
+    "mtime": 1793383546.5555098,
+    "seen": 1793383884.916899,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "django-service/hermes/asgi.py": {
+    "mtime": 1793383546.5555787,
+    "seen": 1793383884.9169002,
+    "ast_hash": "21fdfe5e537566a3eee8e635e550dd93",
+    "semantic_hash": "21fdfe5e537566a3eee8e635e550dd93"
+  },
+  "django-service/hermes/settings.py": {
+    "mtime": 1793383546.5556362,
+    "seen": 1793383884.9169002,
+    "ast_hash": "38124818253b403db850fa506f46f030",
+    "semantic_hash": "38124818253b403db850fa506f46f030"
+  },
+  "django-service/hermes/urls.py": {
+    "mtime": 1793383546.5556867,
+    "seen": 1793383884.916901,
+    "ast_hash": "277c902774f3647a5b3f5e537cc0a31c",
+    "semantic_hash": "277c902774f3647a5b3f5e537cc0a31c"
+  },
+  "django-service/hermes/wsgi.py": {
+    "mtime": 1793383546.5557313,
+    "seen": 1793383884.916901,
+    "ast_hash": "efcfc1f190b9a25719d3838297a6ad54",
+    "semantic_hash": "efcfc1f190b9a25719d3838297a6ad54"
+  },
+  "django-service/manage.py": {
+    "mtime": 1793383546.5557842,
+    "seen": 1793383884.916901,
+    "ast_hash": "528e9ea7d338020f355f99d002047bef",
+    "semantic_hash": "528e9ea7d338020f355f99d002047bef"
+  },
+  "spring-boot-service/contracts/DocumentRegistry.sol": {
+    "mtime": 1793383546.566191,
+    "seen": 1793383884.9169018,
+    "ast_hash": "44d92ae475cd39ff9402a78820bb3fbd",
+    "semantic_hash": "44d92ae475cd39ff9402a78820bb3fbd"
+  },
+  "spring-boot-service/mvnw": {
+    "mtime": 1793383546.5662858,
+    "seen": 1793383884.9169018,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "spring-boot-service/package.json": {
+    "mtime": 1793383546.566505,
+    "seen": 1793383884.916903,
+    "ast_hash": "c85aaaa0e0e3e732d5583a2c79cfeebd",
+    "semantic_hash": "c85aaaa0e0e3e732d5583a2c79cfeebd"
+  },
+  "spring-boot-service/pom.xml": {
+    "mtime": 1793383546.5665648,
+    "seen": 1793383884.916903,
+    "ast_hash": "d0afe39fcecb3acd060de97a767e1e8e",
+    "semantic_hash": "d0afe39fcecb3acd060de97a767e1e8e"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/DmsApplication.java": {
+    "mtime": 1793383546.566639,
+    "seen": 1793383884.916904,
+    "ast_hash": "112fa247ea3af4ff4a66a37f79caa199",
+    "semantic_hash": "112fa247ea3af4ff4a66a37f79caa199"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/blockchain/BlockchainConfig.java": {
+    "mtime": 1793383546.5666983,
+    "seen": 1793383884.916904,
+    "ast_hash": "2452371149f3b4fbb9ce64aac46402f1",
+    "semantic_hash": "2452371149f3b4fbb9ce64aac46402f1"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/blockchain/BlockchainService.java": {
+    "mtime": 1793383546.5667844,
+    "seen": 1793383884.916905,
+    "ast_hash": "18e719663d9c5a922c6f1ce5e08b7a8f",
+    "semantic_hash": "18e719663d9c5a922c6f1ce5e08b7a8f"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/config/SecurityConfig.java": {
+    "mtime": 1793383546.566846,
+    "seen": 1793383884.916905,
+    "ast_hash": "4d5b4db73d333d757a73abc5a0daad1d",
+    "semantic_hash": "4d5b4db73d333d757a73abc5a0daad1d"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/controller/AiAnalysisController.java": {
+    "mtime": 1793383546.56691,
+    "seen": 1793383884.9169059,
+    "ast_hash": "a1b8b880a2b5f627868743eb9d2fca98",
+    "semantic_hash": "a1b8b880a2b5f627868743eb9d2fca98"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/controller/AuditLogController.java": {
+    "mtime": 1793383546.5669613,
+    "seen": 1793383884.9169059,
+    "ast_hash": "1558ec47889e2debd1b768c7065d6107",
+    "semantic_hash": "1558ec47889e2debd1b768c7065d6107"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/controller/AuthController.java": {
+    "mtime": 1793383546.567018,
+    "seen": 1793383884.9169059,
+    "ast_hash": "9d5a5731b729078673c70533cedb2123",
+    "semantic_hash": "9d5a5731b729078673c70533cedb2123"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/controller/CaseController.java": {
+    "mtime": 1793383546.5670705,
+    "seen": 1793383884.916907,
+    "ast_hash": "1cae4404233d5846dbdaa6e74cede331",
+    "semantic_hash": "1cae4404233d5846dbdaa6e74cede331"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/controller/DocumentController.java": {
+    "mtime": 1793383546.5671277,
+    "seen": 1793383884.916907,
+    "ast_hash": "d743774f42e662f7b6098f237a54c043",
+    "semantic_hash": "d743774f42e662f7b6098f237a54c043"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/AiAnalysisResponse.java": {
+    "mtime": 1793383546.5671878,
+    "seen": 1793383884.916908,
+    "ast_hash": "9aba48c31286ead2c2772100aacb0834",
+    "semantic_hash": "9aba48c31286ead2c2772100aacb0834"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/AuditLogResponse.java": {
+    "mtime": 1793383546.5672376,
+    "seen": 1793383884.916908,
+    "ast_hash": "5a8b2047e14e267be12344a1bae3016d",
+    "semantic_hash": "5a8b2047e14e267be12344a1bae3016d"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/CandidateHashRequest.java": {
+    "mtime": 1793383546.5672877,
+    "seen": 1793383884.916909,
+    "ast_hash": "842c4ae95ba3ffcd7d2535efd03f09d0",
+    "semantic_hash": "842c4ae95ba3ffcd7d2535efd03f09d0"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/CaseSummaryResponse.java": {
+    "mtime": 1793383546.5673363,
+    "seen": 1793383884.916909,
+    "ast_hash": "ed120703356c214b249006d14edc6fd3",
+    "semantic_hash": "ed120703356c214b249006d14edc6fd3"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/DocumentResponse.java": {
+    "mtime": 1793383546.5673847,
+    "seen": 1793383884.916909,
+    "ast_hash": "1fb5a7635b5c4a2e16c99eea8ec90fb5",
+    "semantic_hash": "1fb5a7635b5c4a2e16c99eea8ec90fb5"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/LoginRequest.java": {
+    "mtime": 1793383546.5674367,
+    "seen": 1793383884.9169102,
+    "ast_hash": "4542be8561921b201e957903b09c3994",
+    "semantic_hash": "4542be8561921b201e957903b09c3994"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/LoginResponse.java": {
+    "mtime": 1793383546.5674932,
+    "seen": 1793383884.9169102,
+    "ast_hash": "97d009de64d95d3490048d7a4ccd7731",
+    "semantic_hash": "97d009de64d95d3490048d7a4ccd7731"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/RegisterRequest.java": {
+    "mtime": 1793383546.567541,
+    "seen": 1793383884.9169111,
+    "ast_hash": "148b716689b46075ec6eaebdc4e6827b",
+    "semantic_hash": "148b716689b46075ec6eaebdc4e6827b"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/UpdateDocumentRequest.java": {
+    "mtime": 1793383546.5675974,
+    "seen": 1793383884.9169111,
+    "ast_hash": "f3f0010bf5442d3cd83934656a7319aa",
+    "semantic_hash": "f3f0010bf5442d3cd83934656a7319aa"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/dto/VerifyResponse.java": {
+    "mtime": 1793383546.5676513,
+    "seen": 1793383884.916912,
+    "ast_hash": "5e3ecab3078b5b2408326e06f1ef1bd7",
+    "semantic_hash": "5e3ecab3078b5b2408326e06f1ef1bd7"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/model/AiInsight.java": {
+    "mtime": 1793383546.5677044,
+    "seen": 1793383884.916912,
+    "ast_hash": "68f30707f618d6894a490896fe842f62",
+    "semantic_hash": "68f30707f618d6894a490896fe842f62"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/model/AuditLog.java": {
+    "mtime": 1793383546.5677598,
+    "seen": 1793383884.916912,
+    "ast_hash": "fbbc217b075a55e13921e3072da61a60",
+    "semantic_hash": "fbbc217b075a55e13921e3072da61a60"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/model/CandidateHash.java": {
+    "mtime": 1793383546.5678113,
+    "seen": 1793383884.9169128,
+    "ast_hash": "477ec90f91f155aba3d0d73ac4912842",
+    "semantic_hash": "477ec90f91f155aba3d0d73ac4912842"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/model/DocumentRecord.java": {
+    "mtime": 1793383546.567857,
+    "seen": 1793383884.9169128,
+    "ast_hash": "13bdb07225c677e060653980ac3aee4f",
+    "semantic_hash": "13bdb07225c677e060653980ac3aee4f"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/model/Role.java": {
+    "mtime": 1793383546.5679007,
+    "seen": 1793383884.916914,
+    "ast_hash": "1ca00a212496ecb5e606ac88368d47e2",
+    "semantic_hash": "1ca00a212496ecb5e606ac88368d47e2"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/model/User.java": {
+    "mtime": 1793383546.5679471,
+    "seen": 1793383884.916914,
+    "ast_hash": "4c75e048e8bc8ed31113635188d7f8f3",
+    "semantic_hash": "4c75e048e8bc8ed31113635188d7f8f3"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/repository/AiInsightRepository.java": {
+    "mtime": 1793383546.5679991,
+    "seen": 1793383884.916915,
+    "ast_hash": "e67a33a32c0e7e30ee8b3d5f1818d95b",
+    "semantic_hash": "e67a33a32c0e7e30ee8b3d5f1818d95b"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/repository/AuditLogRepository.java": {
+    "mtime": 1793383546.5680575,
+    "seen": 1793383884.916915,
+    "ast_hash": "7a6df50a339dfc2e124c4e23f79f3f53",
+    "semantic_hash": "7a6df50a339dfc2e124c4e23f79f3f53"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/repository/CandidateHashRepository.java": {
+    "mtime": 1793383546.5681098,
+    "seen": 1793383884.916916,
+    "ast_hash": "9acb7251a881a37f016b854cdc8b4f0a",
+    "semantic_hash": "9acb7251a881a37f016b854cdc8b4f0a"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/repository/DocumentRecordRepository.java": {
+    "mtime": 1793383546.5681567,
+    "seen": 1793383884.916916,
+    "ast_hash": "afa4be85452bc2818c4d40e37c8a0a12",
+    "semantic_hash": "afa4be85452bc2818c4d40e37c8a0a12"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/repository/UserRepository.java": {
+    "mtime": 1793383546.5682168,
+    "seen": 1793383884.916917,
+    "ast_hash": "61a0c1522d2d6fec68429da4c62d282a",
+    "semantic_hash": "61a0c1522d2d6fec68429da4c62d282a"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/service/AiAnalysisService.java": {
+    "mtime": 1793383546.5683236,
+    "seen": 1793383884.916917,
+    "ast_hash": "091556046a3c97f76c9d331a11ef9830",
+    "semantic_hash": "091556046a3c97f76c9d331a11ef9830"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/service/AuditService.java": {
+    "mtime": 1793383546.5683744,
+    "seen": 1793383884.916918,
+    "ast_hash": "7cb6b29b393b43e75ef76f8b8d676dad",
+    "semantic_hash": "7cb6b29b393b43e75ef76f8b8d676dad"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/service/DocumentService.java": {
+    "mtime": 1793383546.568463,
+    "seen": 1793383884.916918,
+    "ast_hash": "7de62af1582c161b9ee80b0143af5c1b",
+    "semantic_hash": "7de62af1582c161b9ee80b0143af5c1b"
+  },
+  "spring-boot-service/src/main/java/com/sih26190/dms/service/TextExtractionService.java": {
+    "mtime": 1793383546.5685132,
+    "seen": 1793383884.916918,
+    "ast_hash": "e9541ae8573476db41cded1c1d4613a7",
+    "semantic_hash": "e9541ae8573476db41cded1c1d4613a7"
+  },
+  "spring-boot-service/src/test/java/com/sih26190/dms/DmsApplicationTests.java": {
+    "mtime": 1793383546.5687628,
+    "seen": 1793383884.916919,
+    "ast_hash": "af00d67c3eadc0ada7e314beff7f5578",
+    "semantic_hash": "af00d67c3eadc0ada7e314beff7f5578"
+  },
+  "tools/local-watcher/watch.py": {
+    "mtime": 1793383546.5688164,
+    "seen": 1793383884.916919,
+    "ast_hash": "8d5a9cbb108c356e166336d166daf527",
+    "semantic_hash": "8d5a9cbb108c356e166336d166daf527"
+  },
+  "README.md": {
+    "mtime": 1793383546.548835,
+    "seen": 1793383884.91692,
+    "ast_hash": "45edab2e8c735d41dfd3d21235b50576",
+    "semantic_hash": "45edab2e8c735d41dfd3d21235b50576"
+  },
+  "django-service/README.md": {
+    "mtime": 1793383546.5489497,
+    "seen": 1793383884.91692,
+    "ast_hash": "082db53ffba1badc715bf4332e1e6c3b",
+    "semantic_hash": "082db53ffba1badc715bf4332e1e6c3b"
+  },
+  "django-service/dashboard/templates/dashboard/audit_log.html": {
+    "mtime": 1793383546.5542123,
+    "seen": 1793383884.9169211,
+    "ast_hash": "b7515124bf0539b0708626270bc2bca5",
+    "semantic_hash": "b7515124bf0539b0708626270bc2bca5"
+  },
+  "django-service/dashboard/templates/dashboard/base.html": {
+    "mtime": 1793383546.5543804,
+    "seen": 1793383884.9169211,
+    "ast_hash": "8848f8629ec4ba73740dac1143fd8dd9",
+    "semantic_hash": "8848f8629ec4ba73740dac1143fd8dd9"
+  },
+  "django-service/dashboard/templates/dashboard/case_detail.html": {
+    "mtime": 1793383546.554536,
+    "seen": 1793383884.9169211,
+    "ast_hash": "8db8e453d52772c14244324d4f7a6b5f",
+    "semantic_hash": "8db8e453d52772c14244324d4f7a6b5f"
+  },
+  "django-service/dashboard/templates/dashboard/case_registry.html": {
+    "mtime": 1793383546.5546038,
+    "seen": 1793383884.916922,
+    "ast_hash": "b4a254895728fd1bad9298ec2a285843",
+    "semantic_hash": "b4a254895728fd1bad9298ec2a285843"
+  },
+  "django-service/dashboard/templates/dashboard/delete_document_confirm.html": {
+    "mtime": 1793383546.5546596,
+    "seen": 1793383884.916922,
+    "ast_hash": "d1c5086d6b9429a38e98b799b6c95245",
+    "semantic_hash": "d1c5086d6b9429a38e98b799b6c95245"
+  },
+  "django-service/dashboard/templates/dashboard/document_analysis.html": {
+    "mtime": 1793383546.5547166,
+    "seen": 1793383884.9169228,
+    "ast_hash": "6e57d1e3b0c64259d39f6582763faead",
+    "semantic_hash": "6e57d1e3b0c64259d39f6582763faead"
+  },
+  "django-service/dashboard/templates/dashboard/document_list.html": {
+    "mtime": 1793383546.554764,
+    "seen": 1793383884.9169228,
+    "ast_hash": "6786bf414e15c8dd9285314f2186b95d",
+    "semantic_hash": "6786bf414e15c8dd9285314f2186b95d"
+  },
+  "django-service/dashboard/templates/dashboard/edit_document.html": {
+    "mtime": 1793383546.5548148,
+    "seen": 1793383884.916924,
+    "ast_hash": "7d803ebe65295c144bbbd7b57e2a7c4a",
+    "semantic_hash": "7d803ebe65295c144bbbd7b57e2a7c4a"
+  },
+  "django-service/dashboard/templates/dashboard/hub.html": {
+    "mtime": 1793383546.5549533,
+    "seen": 1793383884.916924,
+    "ast_hash": "dfa1a340b3c28cbb5deb1f218c7d6fed",
+    "semantic_hash": "dfa1a340b3c28cbb5deb1f218c7d6fed"
+  },
+  "django-service/dashboard/templates/dashboard/login.html": {
+    "mtime": 1793383546.5551953,
+    "seen": 1793383884.916924,
+    "ast_hash": "4f1fc80441ee72ca674abc7341f2abf3",
+    "semantic_hash": "4f1fc80441ee72ca674abc7341f2abf3"
+  },
+  "django-service/dashboard/templates/dashboard/upload_document.html": {
+    "mtime": 1793383546.5552642,
+    "seen": 1793383884.916925,
+    "ast_hash": "a324b1a7e19556daf16c888b519ecf00",
+    "semantic_hash": "a324b1a7e19556daf16c888b519ecf00"
+  },
+  "django-service/requirements.txt": {
+    "mtime": 1793383546.5558372,
+    "seen": 1793383884.916925,
+    "ast_hash": "c0c18e9e4dce837e620ce4d4b6756d26",
+    "semantic_hash": "c0c18e9e4dce837e620ce4d4b6756d26"
+  },
+  "spring-boot-service/README.md": {
+    "mtime": 1793383546.5661283,
+    "seen": 1793383884.916926,
+    "ast_hash": "682240036d2fb23065321c72597432bc",
+    "semantic_hash": "682240036d2fb23065321c72597432bc"
+  },
+  "django-service/dashboard/static/dashboard/adrianna-geo-1rBg5YSi00c-unsplash.jpg": {
+    "mtime": 1793383546.5540214,
+    "seen": 1793383884.916926,
+    "ast_hash": "316e49d818e0a3ac9e605f2d547a4e38",
+    "semantic_hash": "316e49d818e0a3ac9e605f2d547a4e38"
+  },
+  "images/EvidentiaMind.png": {
+    "mtime": 1793383546.5576239,
+    "seen": 1793383884.9169269,
+    "ast_hash": "92f7d088f0efb155c055084a2dfc1ba0",
+    "semantic_hash": "92f7d088f0efb155c055084a2dfc1ba0"
+  },
+  "images/adminlandingpage.png": {
+    "mtime": 1793383546.5659113,
+    "seen": 1793383884.9169269,
+    "ast_hash": "542bcfb1f08576e039b5332ea33421de",
+    "semantic_hash": "542bcfb1f08576e039b5332ea33421de"
+  }
+}
