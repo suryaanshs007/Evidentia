@@ -59,4 +59,8 @@ graphify-out/cache/last_query_stamp
 EvidentiaHandbook.pdf
 
 #dont want to track my agent.md for now
-AGENTS.md 
+AGENTS.md
+
+# personal Mac launcher and its runtime state (chain data, seed, keys, logs)
+start-evidentia.sh
+.evidentia-dev/
