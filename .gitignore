@@ -64,3 +64,6 @@ AGENTS.md
 # personal Mac launcher and its runtime state (chain data, seed, keys, logs)
 start-evidentia.sh
 .evidentia-dev/
+
+# personal review notes, kept local only
+CHANGES_REVIEW.md
