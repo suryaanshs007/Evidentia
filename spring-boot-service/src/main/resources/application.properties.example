@@ -3,6 +3,8 @@
 spring.application.name=dms
 
 server.port=8080
+# Loopback only: Django and the watcher run on this machine. Widening this exposes the API to your network.
+server.address=127.0.0.1
 
 spring.datasource.url=<jdbc based db access url through postgres>
 spring.datasource.username=$USERNAME

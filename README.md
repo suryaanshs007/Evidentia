@@ -98,7 +98,7 @@ This is a genuinely separate mechanism from the blockchain layer, no Ethereum, n
 
 **Honest limitations:**
 - Only files that pass through the watched folder get a candidate record. A file uploaded from anywhere else has no earlier fingerprint to compare against, `preUploadWarning` stays `null` in that case, meaning "no claim either way," not "verified clean"
-- `POST /api/documents/candidate-hash` is currently open with no authentication, acceptable for a local single-machine demo, not something to expose as-is beyond the prototype
+- `POST /api/documents/candidate-hash` requires a login, so the watcher needs `DMS_USERNAME` and `DMS_PASSWORD` set in its environment
 
 ## AI-powered single-document analysis
 
@@ -137,7 +137,7 @@ Django's `api_client.py` was originally built against a stubbed version of this 
 
 | Endpoint | Purpose | Access |
 |---|---|---|
-| `POST /api/auth/register` | Create a user | Open |
+| `POST /api/auth/register` | Create a user | ADMIN (open only for the first account on an empty database, which must be an ADMIN) |
 | `POST /api/auth/login` | Verify credentials, return a token | Open |
 | `GET /api/documents` | List documents (role filtered) | Authenticated |
 | `POST /api/documents` | Upload a document | Authenticated |
@@ -150,7 +150,7 @@ Django's `api_client.py` was originally built against a stubbed version of this 
 | `GET /api/documents/{id}/verify` | Verify current file against the on-chain hash | Authenticated, owner or ADMIN |
 | `POST /api/documents/{id}/analyze` | Run AI analysis on a document | Authenticated, owner or ADMIN |
 | `GET /api/documents/{id}/analysis` | Retrieve the most recent AI analysis result | Authenticated, owner or ADMIN |
-| `POST /api/documents/candidate-hash` | Report a pre-upload file hash from the local watcher | Open |
+| `POST /api/documents/candidate-hash` | Report a pre-upload file hash from the local watcher | Authenticated |
 
 Field names in every response are chosen to match what `dashboard/api_client.py` and the Django templates already expect (`documentId`, `title`, `uploadedBy`, `auditId`, `performedBy`, `performedAt`, etc), not Spring Boot's internal naming, so no translation layer is needed on the Django side.
 
@@ -230,6 +230,7 @@ Runs on `http://localhost:8080`.
    cd tools/local-watcher
    pip install watchdog requests
    mkdir -p ~/dms-intake
+   export DMS_USERNAME=<your username> DMS_PASSWORD=<your password>
    python watch.py ~/dms-intake
 ```
 Drop a file into `~/dms-intake`, then upload that same file through the dashboard or API. If it was edited after being dropped in but before upload, the upload response includes a `preUploadWarning` and a `PRE_UPLOAD_TAMPER_DETECTED` audit log entry is recorded.
@@ -272,16 +273,21 @@ Runs on `http://localhost:8000`.
 
 ### 3. Register your first users
 
-The dashboard has no signup page, users are created directly against the Spring Boot API. Register at least one ADMIN, since `/api/cases` and `/api/audit-log` return 403 for an OFFICER, and you'll want both roles to test the dashboard's restricted-view handling:
+The dashboard has no signup page, users are created directly against the Spring Boot API. On an empty database the first account can be registered without logging in and must be an ADMIN, after that only an ADMIN can create users. `/api/cases` and `/api/audit-log` return 403 for an OFFICER, so you'll want both roles to test the dashboard's restricted-view handling. Choose your own passwords and export them first:
 
 ```bash
-curl -X POST http://localhost:8080/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"admin1","password":"adminpass","role":"ADMIN"}'
+export ADMIN_PASSWORD='<choose a strong password>' OFFICER_PASSWORD='<choose a strong password>'
 
+# first account, no login needed because the database is empty
 curl -X POST http://localhost:8080/api/auth/register \
   -H "Content-Type: application/json" \
-  -d '{"username":"officer1","password":"officerpass","role":"OFFICER"}'
+  -d "{\"username\":\"admin1\",\"password\":\"$ADMIN_PASSWORD\",\"role\":\"ADMIN\"}"
+
+# every account after that has to be created by an ADMIN
+curl -X POST http://localhost:8080/api/auth/register \
+  -u "admin1:$ADMIN_PASSWORD" \
+  -H "Content-Type: application/json" \
+  -d "{\"username\":\"officer1\",\"password\":\"$OFFICER_PASSWORD\",\"role\":\"OFFICER\"}"
 ```
 
 Then log in through the dashboard at `http://localhost:8000` with either account.
@@ -296,13 +302,13 @@ Reading data (cases, documents, audit log) is easiest through the dashboard once
 ```bash
 curl -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username":"officer1","password":"officerpass"}'
+  -d "{\"username\":\"officer1\",\"password\":\"$OFFICER_PASSWORD\"}"
 ```
 
 **Upload a document:**
 ```bash
 curl -X POST http://localhost:8080/api/documents \
-  -u officer1:officerpass \
+  -u "officer1:$OFFICER_PASSWORD" \
   -F "file=@/path/to/some/file.pdf" \
   -F "caseId=CASE-001" \
   -F "documentType=FIR"
@@ -312,17 +318,17 @@ curl -X POST http://localhost:8080/api/documents \
 
 ```bash
 # List documents (role filtered)
-curl -u officer1:officerpass http://localhost:8080/api/documents
+curl -u "officer1:$OFFICER_PASSWORD" http://localhost:8080/api/documents
 
 # View one document
-curl -u officer1:officerpass http://localhost:8080/api/documents/1
+curl -u "officer1:$OFFICER_PASSWORD" http://localhost:8080/api/documents/1
 
 # Cases and audit log require an ADMIN account
-curl -u admin1:adminpass http://localhost:8080/api/cases
-curl -u admin1:adminpass http://localhost:8080/api/audit-log
+curl -u "admin1:$ADMIN_PASSWORD" http://localhost:8080/api/cases
+curl -u "admin1:$ADMIN_PASSWORD" http://localhost:8080/api/audit-log
 
 # Verify document integrity against the hash stored on Ganache
-curl -u officer1:officerpass http://localhost:8080/api/documents/1/verify
+curl -u "officer1:$OFFICER_PASSWORD" http://localhost:8080/api/documents/1/verify
 ```
 
 ### Update
@@ -330,7 +336,7 @@ curl -u officer1:officerpass http://localhost:8080/api/documents/1/verify
 **Update a document's metadata** (case ID and/or document type only, not the file itself, owner or ADMIN):
 ```bash
 curl -X PUT http://localhost:8080/api/documents/1 \
-  -u officer1:officerpass \
+  -u "officer1:$OFFICER_PASSWORD" \
   -H "Content-Type: application/json" \
   -d '{"caseId":"CASE-002","documentType":"CHARGE_SHEET"}'
 ```
@@ -340,7 +346,7 @@ curl -X PUT http://localhost:8080/api/documents/1 \
 **Delete a document and its stored file** (owner or ADMIN, cannot be undone; the audit log entry survives independently, see the AuditLog model for why):
 ```bash
 curl -X DELETE http://localhost:8080/api/documents/1 \
-  -u officer1:officerpass
+  -u "officer1:$OFFICER_PASSWORD"
 ```
 
 ### Pre-upload hash reporting
@@ -348,6 +354,7 @@ curl -X DELETE http://localhost:8080/api/documents/1 \
 This one isn't meant to be called by hand, it's what `tools/local-watcher/watch.py` calls automatically, shown here for completeness:
 ```bash
 curl -X POST http://localhost:8080/api/documents/candidate-hash \
+  -u "officer1:$OFFICER_PASSWORD" \
   -H "Content-Type: application/json" \
   -d '{"filename":"test-report.txt","sha256Hash":"<sha256 hex digest>"}'
 ```
@@ -359,7 +366,7 @@ curl -X POST http://localhost:8080/api/documents/candidate-hash \
 - The Django session stores the raw password for reuse as Basic Auth on later calls, acceptable for a localhost prototype, not something to carry into a real deployment
 - `POST /api/auth/login`'s "token" is a Basic Auth string, not a real bearer token, a deliberate simplification given the timeline
 - Pre-upload tamper detection only covers files that pass through the watched intake folder, a document uploaded from anywhere else has no candidate hash to compare against
-- `POST /api/documents/candidate-hash` is unauthenticated, acceptable for a local single-machine demo, not something to expose beyond the prototype as-is
+- HTTP Basic sends credentials on every request and the API has no TLS, which is why `server.address` defaults to `127.0.0.1` in the example properties, widening it needs TLS in front first
 
 ## Implementation Tasks
 

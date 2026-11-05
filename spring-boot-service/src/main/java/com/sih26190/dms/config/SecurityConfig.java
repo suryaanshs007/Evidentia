@@ -51,7 +51,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/documents/candidate-hash").permitAll()
+                        // register decides for itself: open only while no users exist, ADMIN after that
+                        .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers("/api/cases/**", "/api/audit-log/**").hasRole("ADMIN")
                         .requestMatchers("/api/documents/**").authenticated()
                         .anyRequest().authenticated()

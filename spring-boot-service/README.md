@@ -41,12 +41,12 @@ Content-Type: application/json
 
 {
   "username": "officer1",
-  "password": "password123",
+  "password": "<choose a strong password>",
   "role": "OFFICER"
 }
 ```
 
-`role` must be `OFFICER` or `ADMIN`. This endpoint is open, no authentication required, since it is how the first users get created.
+`role` must be `OFFICER` or `ADMIN`. On an empty database the first account needs no login and must be an `ADMIN`. After that this endpoint requires an `ADMIN` login: 401 without one, 403 for an `OFFICER`.
 
 ### Upload a document
 

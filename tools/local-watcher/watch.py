@@ -9,10 +9,12 @@ reported.
 
 Usage:
     pip install watchdog requests
+    export DMS_USERNAME=<your username> DMS_PASSWORD=<your password>
     python watch.py /path/to/watched/folder
 """
 
 import hashlib
+import os
 import sys
 import time
 
@@ -21,6 +23,7 @@ from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
 SPRING_BOOT_URL = "http://localhost:8080/api/documents/candidate-hash"
+AUTH = (os.environ.get("DMS_USERNAME"), os.environ.get("DMS_PASSWORD"))
 
 
 def sha256_of_file(path):
@@ -50,17 +53,22 @@ class IntakeHandler(FileSystemEventHandler):
         filename = path.split("/")[-1]
 
         try:
-            requests.post(
+            response = requests.post(
                 SPRING_BOOT_URL,
                 json={"filename": filename, "sha256Hash": file_hash},
+                auth=AUTH,
                 timeout=3,
             )
+            response.raise_for_status()
             print(f"Reported {filename}: {file_hash[:12]}...")
         except requests.RequestException as e:
             print(f"Could not report {filename}: {e}")
 
 
 if __name__ == "__main__":
+    if not all(AUTH):
+        sys.exit("Set DMS_USERNAME and DMS_PASSWORD first, the API requires a login.")
+
     watched_path = sys.argv[1] if len(sys.argv) > 1 else "."
     handler = IntakeHandler()
     observer = Observer()

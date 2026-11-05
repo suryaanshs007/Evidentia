@@ -42,7 +42,7 @@ public class DocumentController {
         return documentService.upload(file, caseId, documentType, uploader);
     }
     @PostMapping("/candidate-hash")
-    public void recordCandidateHash(@RequestBody com.sih26190.dms.dto.CandidateHashRequest request) {
+    public void recordCandidateHash(@jakarta.validation.Valid @RequestBody com.sih26190.dms.dto.CandidateHashRequest request) {
         documentService.recordCandidateHash(request.getFilename(), request.getSha256Hash());
     }
 
