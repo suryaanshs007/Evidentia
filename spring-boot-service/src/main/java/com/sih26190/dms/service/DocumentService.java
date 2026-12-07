@@ -57,17 +57,24 @@ public class DocumentService {
         try {
             byte[] fileBytes = file.getBytes();
 
-            Path directory = Paths.get(storageLocation);
+            Path directory = Paths.get(storageLocation).toAbsolutePath().normalize();
             Files.createDirectories(directory);
 
-            String storedFileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
-            Path destination = directory.resolve(storedFileName);
+            String safeFileName = sanitizeFileName(file.getOriginalFilename());
+            String storedFileName = UUID.randomUUID() + "_" + safeFileName;
+            Path destination = directory.resolve(storedFileName).normalize();
+            if (!destination.startsWith(directory)) {
+                throw new IllegalArgumentException("Invalid file name");
+            }
             Files.write(destination, fileBytes);
 
-// NEW — keep a known-good backup copy at upload time
-            Path backupDir = Paths.get(backupLocation);
+            // Keep a known-good backup copy at upload time
+            Path backupDir = Paths.get(backupLocation).toAbsolutePath().normalize();
             Files.createDirectories(backupDir);
-            Path backupDestination = backupDir.resolve(storedFileName);
+            Path backupDestination = backupDir.resolve(storedFileName).normalize();
+            if (!backupDestination.startsWith(backupDir)) {
+                throw new IllegalArgumentException("Invalid backup file path");
+            }
 
             Files.write(backupDestination, fileBytes);
 
@@ -75,8 +82,8 @@ public class DocumentService {
             document.setCaseId(caseId);
             document.setDocumentType(documentType);
             document.setFilePath(destination.toString());
-            document.setBackupFilePath(backupDestination.toString());  // NEW
-            document.setOriginalFileName(file.getOriginalFilename());
+            document.setBackupFilePath(backupDestination.toString());
+            document.setOriginalFileName(safeFileName);
             document.setUploadedBy(uploader);
             document.setUploadedAt(LocalDateTime.now());
 
@@ -275,6 +282,18 @@ public class DocumentService {
         }
 
         documentRecordRepository.delete(document);
+    }
+
+    private String sanitizeFileName(String rawName) {
+        if (rawName == null || rawName.isBlank()) {
+            return "document";
+        }
+        String baseName = Paths.get(rawName.replace('\\', '/')).getFileName().toString().trim();
+        baseName = baseName.replaceAll("[\\r\\n\\x00]", "");
+        if (baseName.isBlank() || ".".equals(baseName) || "..".equals(baseName)) {
+            return "document";
+        }
+        return baseName;
     }
 
     private void requireOwnerOrAdmin(DocumentRecord document, User requester) {

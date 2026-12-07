@@ -5,9 +5,12 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Paths;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.AccessDeniedException;
@@ -15,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.sih26190.dms.dto.AiAnalysisResponse;
 import com.sih26190.dms.model.AiInsight;
 import com.sih26190.dms.model.DocumentRecord;
@@ -22,7 +26,6 @@ import com.sih26190.dms.model.Role;
 import com.sih26190.dms.model.User;
 import com.sih26190.dms.repository.AiInsightRepository;
 import com.sih26190.dms.repository.DocumentRecordRepository;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import lombok.RequiredArgsConstructor;
 
@@ -31,19 +34,35 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AiAnalysisService {
 
+    private static final String GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+    private static final String OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+    private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(15);
+    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(50);
+
     private final DocumentRecordRepository documentRecordRepository;
     private final AiInsightRepository aiInsightRepository;
     private final TextExtractionService textExtractionService;
     private final AuditService auditService;
 
-    @Value("${openrouter.api-key}")
+    @Value("${ai.provider:groq}")
+    private String aiProvider;
+
+    @Value("${groq.api-key:${GROQ_API_KEY:}}")
+    private String groqApiKey;
+
+    @Value("${groq.model:qwen/qwen3.8-27b}")
+    private String groqModel;
+
+    @Value("${openrouter.api-key:}")
     private String openRouterApiKey;
 
-    @Value("${openrouter.model}")
+    @Value("${openrouter.model:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free}")
     private String openRouterModel;
 
     private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
-    private final HttpClient httpClient = HttpClient.newHttpClient();
+    private final HttpClient httpClient = HttpClient.newBuilder()
+            .connectTimeout(CONNECT_TIMEOUT)
+            .build();
 
     public AiAnalysisResponse analyze(Long documentId, User requester) {
         DocumentRecord document = documentRecordRepository.findById(documentId)
@@ -65,7 +84,7 @@ public class AiAnalysisService {
 
         String rawModelOutput;
         try {
-            rawModelOutput = callOpenRouter(documentText);
+            rawModelOutput = callAiWithFallback(documentText);
         } catch (Exception e) {
             saveInsight(documentId, requester, "FAILED", "{\"error\":\"analysis call failed\"}");
             throw new RuntimeException("AI analysis call failed", e);
@@ -104,25 +123,78 @@ public class AiAnalysisService {
                 .orElse(null);
     }
 
-    private String callOpenRouter(String documentText) throws Exception {
+    private String callAiWithFallback(String documentText) throws Exception {
+        boolean preferGroq = !"openrouter".equalsIgnoreCase(aiProvider);
+        boolean hasGroq = isConfigured(groqApiKey);
+        boolean hasOpenRouter = isConfigured(openRouterApiKey);
+
+        if (!hasGroq && !hasOpenRouter) {
+            throw new IllegalStateException("No AI provider API key is configured (set GROQ_API_KEY or openrouter.api-key)");
+        }
+
+        if (preferGroq && hasGroq) {
+            try {
+                return callProvider(GROQ_ENDPOINT, groqApiKey, groqModel, documentText, true);
+            } catch (Exception primaryError) {
+                if (hasOpenRouter) {
+                    return callProvider(OPENROUTER_ENDPOINT, openRouterApiKey, openRouterModel, documentText, false);
+                }
+                throw primaryError;
+            }
+        }
+
+        if (hasOpenRouter) {
+            try {
+                return callProvider(OPENROUTER_ENDPOINT, openRouterApiKey, openRouterModel, documentText, false);
+            } catch (Exception primaryError) {
+                if (hasGroq) {
+                    return callProvider(GROQ_ENDPOINT, groqApiKey, groqModel, documentText, true);
+                }
+                throw primaryError;
+            }
+        }
+
+        return callProvider(GROQ_ENDPOINT, groqApiKey, groqModel, documentText, true);
+    }
+
+    private boolean isConfigured(String apiKey) {
+        return apiKey != null && !apiKey.isBlank() && !apiKey.endsWith("....");
+    }
+
+    private String callProvider(String endpoint, String apiKey, String model, String documentText, boolean jsonMode) throws Exception {
         String prompt = buildPrompt(documentText);
-        String requestBody = objectMapper.writeValueAsString(new OpenRouterRequest(openRouterModel, prompt));
+
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("model", model);
+        payload.put("messages", List.of(Map.of("role", "user", "content", prompt)));
+        payload.put("temperature", 0.1);
+        if (jsonMode) {
+            payload.put("response_format", Map.of("type", "json_object"));
+        }
+
+        String requestBody = objectMapper.writeValueAsString(payload);
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://openrouter.ai/api/v1/chat/completions"))
-                .header("Authorization", "Bearer " + openRouterApiKey)
+                .uri(URI.create(endpoint))
+                .timeout(REQUEST_TIMEOUT)
+                .header("Authorization", "Bearer " + apiKey)
                 .header("Content-Type", "application/json")
+                .header("User-Agent", "Evidentia-DMS/1.0")
                 .POST(HttpRequest.BodyPublishers.ofString(requestBody))
                 .build();
 
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (response.statusCode() != 200) {
-            throw new RuntimeException("OpenRouter returned status " + response.statusCode() + ": " + response.body());
+            throw new RuntimeException("AI provider returned status " + response.statusCode());
         }
 
         JsonNode root = objectMapper.readTree(response.body());
-        return root.at("/choices/0/message/content").asText();
+        String content = root.at("/choices/0/message/content").asText("");
+        if (content.isBlank()) {
+            throw new RuntimeException("AI provider returned an empty response");
+        }
+        return content;
     }
 
     private String buildPrompt(String documentText) {
@@ -149,11 +221,12 @@ public class AiAnalysisService {
                 \"\"\"
                 """.formatted(documentText);
     }
-//    clean ts up, parse and verify:
-    private AiAnalysisResponse parseAndVerify(String rawModelOutput, String documentText, Long documentId) {
+
+    AiAnalysisResponse parseAndVerify(String rawModelOutput, String documentText, Long documentId) {
         String cleaned = rawModelOutput.trim();
+        cleaned = cleaned.replaceAll("(?s)<think>.*?</think>", "").trim();
         if (cleaned.startsWith("```")) {
-            cleaned = cleaned.replaceAll("^```[a-zA-Z]*\\n", "").replaceAll("```$", "").trim();
+            cleaned = cleaned.replaceAll("^```[a-zA-Z]*\\r?\\n", "").replaceAll("```$", "").trim();
         }
 
         JsonNode root;
@@ -227,25 +300,6 @@ public class AiAnalysisService {
 
         if (!isOwner && !isAdmin) {
             throw new AccessDeniedException("You do not have access to this document");
-        }
-    }
-
-    private static class OpenRouterRequest {
-        public String model;
-        public List<Message> messages;
-
-        public OpenRouterRequest(String model, String prompt) {
-            this.model = model;
-            this.messages = List.of(new Message("user", prompt));
-        }
-
-        static class Message {
-            public String role;
-            public String content;
-            Message(String role, String content) {
-                this.role = role;
-                this.content = content;
-            }
         }
     }
 

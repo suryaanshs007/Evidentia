@@ -1,28 +1,42 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Edit Document - Evidentia{% endblock %}
+{% block title %}Edit Document {{ document_id }} — Evidentia{% endblock %}
 
 {% block content %}
-<h1>Edit Document {{ document_id }}</h1>
+    <a class="back-link" href="{% url 'dashboard:document_list' %}">&larr; Back to Documents</a>
 
-{% if error %}
-<div class="message-error">{{ error }}</div>
-{% endif %}
+    <div class="page-header">
+        <div class="page-header-meta">
+            <p class="section-label">Metadata Update</p>
+            <h1>Edit Document <span class="mono">{{ document_id }}</span></h1>
+        </div>
+    </div>
 
-<form method="post" class="edit-form">
-    {% csrf_token %}
-    <label>Case ID</label>
-    <input type="text" name="case_id" placeholder="Leave blank to keep current value">
+    {% if error %}
+        <div class="message-error" role="alert">{{ error }}</div>
+    {% endif %}
 
-    <label>Document Type</label>
-    <select name="document_type">
-        <option value="">Leave unchanged</option>
-        <option value="FIR">FIR</option>
-        <option value="WITNESS_STATEMENT">Witness Statement</option>
-        <option value="CHARGE_SHEET">Charge Sheet</option>
-        <option value="FORENSIC_REPORT">Forensic Report</option>
-        <option value="COURT_FILING">Court Filing</option>
-    </select>
+    <form method="post" class="edit-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_case_id">Case ID</label>
+            <input id="id_case_id" type="text" name="case_id" placeholder="Leave blank to keep current value">
+        </div>
 
-    <button type="submit">Save changes</button>
-</form>
+        <div class="form-group">
+            <label for="id_document_type">Document type</label>
+            <select id="id_document_type" name="document_type">
+                <option value="">Leave unchanged</option>
+                <option value="FIR">FIR</option>
+                <option value="WITNESS_STATEMENT">Witness Statement</option>
+                <option value="CHARGE_SHEET">Charge Sheet</option>
+                <option value="FORENSIC_REPORT">Forensic Report</option>
+                <option value="COURT_FILING">Court Filing</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Save changes</button>
+            <a href="{% url 'dashboard:document_list' %}" class="btn-ghost">Cancel</a>
+        </div>
+    </form>
 {% endblock %}

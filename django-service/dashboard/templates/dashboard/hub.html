@@ -1,63 +1,94 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Evidentia{% endblock %}
+{% load static %}
+{% block title %}Evidentia — Evidence Oversight{% endblock %}
 
 {% block content %}
-    <div class="hub-hero">
-        <div class="hub-hero-content">
-            <div class="eyebrow">Judicial Docket &amp; Evidence Registry</div>
-            <h1>Welcome back{% if current_username %}, {{ current_username }}{% endif %}.</h1>
-            <p>{{ case_count }} case{{ case_count|pluralize }} on record. Pick a registry below to get started.</p>
+    <section class="hub-hero" data-enter>
+        <div class="hub-hero-copy">
+            <div>
+                <p class="section-label">Judicial Docket &amp; Evidence Registry</p>
+                <h1>Evidence oversight{% if current_username %}, {{ current_username }}{% endif %}.</h1>
+                <p class="lead">Review active case files, verify on-chain document hashes, and run verbatim Evidentia Mind analysis.</p>
+            </div>
+            <div class="hub-stats">
+                <div class="stat-item">
+                    <span class="stat-value">{{ case_count }}</span>
+                    <span class="stat-label">Case{{ case_count|pluralize }} on record</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">{{ recent_activity|length }}</span>
+                    <span class="stat-label">Recent ledger event{{ recent_activity|length|pluralize }}</span>
+                </div>
+                <a href="{% url 'dashboard:upload_document' %}" class="button">Upload document</a>
+            </div>
         </div>
-    </div>
+        <div class="hub-hero-art">
+            <img src="{% static 'dashboard/adrianna-geo-1rBg5YSi00c-unsplash.jpg' %}" alt="Classical Greek fresco ceiling painting">
+        </div>
+    </section>
 
-    <div class="tile-grid">
-        <a class="tile" href="{% url 'dashboard:case_registry' %}">
-            <div class="tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 3h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
-                    <path d="M14 3v5h5"/>
-                    <path d="M9 13h6M9 17h6"/>
-                </svg>
+    <div class="hub-grid">
+        <section aria-labelledby="registries-heading">
+            <div class="hub-column-head">
+                <h2 id="registries-heading">Registries</h2>
+                <span class="muted-text">Select a workspace</span>
             </div>
-            <h3>Case Registry</h3>
-            <p>Every open and closed case, document counts, and status at a glance.</p>
-            <span class="tile-arrow">Open registry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
+            <div class="registry-stack">
+                <a class="registry-row" href="{% url 'dashboard:case_registry' %}">
+                    <div class="registry-row-main">
+                        <h3>Case Registry</h3>
+                        <p>Inspect open and closed dockets, per-case document counts, and case-scoped audit trails.</p>
+                    </div>
+                    <span class="registry-row-cta">
+                        Open registry
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </a>
 
-        <a class="tile" href="{% url 'dashboard:document_list' %}">
-            <div class="tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
-                    <path d="M9 12h6M9 16h6M9 8h3"/>
-                </svg>
-            </div>
-            <h3>Documents</h3>
-            <p>Upload, filter, verify, and run Evidentia Mind analysis on any file.</p>
-            <span class="tile-arrow">Browse documents <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
+                <a class="registry-row" href="{% url 'dashboard:document_list' %}">
+                    <div class="registry-row-main">
+                        <h3>Documents &amp; Evidentia Mind</h3>
+                        <p>Filter evidence by case, type, or date, verify on-chain integrity, and extract verbatim clauses.</p>
+                    </div>
+                    <span class="registry-row-cta">
+                        Browse documents
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </a>
 
-        <a class="tile" href="{% url 'dashboard:audit_log' %}">
-            <div class="tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 7v5l3 3"/>
-                </svg>
+                <a class="registry-row" href="{% url 'dashboard:audit_log' %}">
+                    <div class="registry-row-main">
+                        <h3>Audit Log</h3>
+                        <p>Review the append-only record of uploads, verifications, edits, deletions, and AI runs.</p>
+                    </div>
+                    <span class="registry-row-cta">
+                        Inspect ledger
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </a>
             </div>
-            <h3>Audit Log</h3>
-            <p>The full, tamper-evident trail of who did what, and when.</p>
-            <span class="tile-arrow">View activity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-    </div>
+        </section>
 
-    <h2>Recent Activity</h2>
-    <div class="activity-strip">
-        {% for entry in recent_activity %}
-            <div class="row">
-                <span class="when">{{ entry.performedAt }}</span>
-                <span class="what">{{ entry.action }} &middot; {{ entry.performedBy }} &middot; {{ entry.documentId }}</span>
+        <aside aria-labelledby="activity-heading">
+            <div class="hub-column-head">
+                <h2 id="activity-heading">Recent Activity</h2>
+                <a href="{% url 'dashboard:audit_log' %}" class="muted-text">Full log &rarr;</a>
             </div>
-            {% empty %}
-            <div class="empty">No recent activity.</div>
-        {% endfor %}
+            <div class="activity-rail">
+                {% for entry in recent_activity %}
+                    <div class="activity-item">
+                        <div class="activity-top">
+                            <span class="activity-action">{{ entry.action }}</span>
+                            <span class="activity-time">{{ entry.performedAt }}</span>
+                        </div>
+                        <div class="activity-meta">
+                            {{ entry.performedBy }} &middot; Doc <span class="mono">{{ entry.documentId }}</span>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="activity-empty">No recent activity recorded.</div>
+                {% endfor %}
+            </div>
+        </aside>
     </div>
 {% endblock %}

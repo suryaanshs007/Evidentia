@@ -25,5 +25,11 @@ blockchain.rpc-url=http://127.0.0.1:8545
 blockchain.private-key = <enter your private key obtained from ganache>
 blockchain.contract-address = <enter contact address displayed by the spring-boot-app upon startup>
 
+# Evidentia Mind AI provider: "groq" (recommended: fast, 1,000 RPD free) or "openrouter"
+# If both keys are present, the other provider acts as an automatic fallback.
+ai.provider=groq
+GROQ_API_KEY=gsk_....
+groq.model=qwen/qwen3.8-27b
+
 openrouter.api-key=sk-or-v1-....
-openrouter.model=inclusionai/ling-3.0-flash-vl:free #current best for text analysis and NLP
+openrouter.model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free

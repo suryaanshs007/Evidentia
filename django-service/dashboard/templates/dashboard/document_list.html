@@ -1,57 +1,75 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Documents - Evidentia{% endblock %}
+{% block title %}Documents — Evidentia{% endblock %}
 
 {% block content %}
     <div class="page-header">
-        <h1>Documents</h1>
-        <a href="{% url 'dashboard:upload_document' %}" class="button">Upload Document</a>
+        <div class="page-header-meta">
+            <p class="section-label">Evidence Store</p>
+            <h1>Documents</h1>
+        </div>
+        <a href="{% url 'dashboard:upload_document' %}" class="button">Upload document</a>
     </div>
 
-    <form method="get" class="filters">
-        <input type="text" name="case_id" placeholder="Case ID" value="{{ filters.case_id }}">
-        <select name="type">
-            <option value="">All Types</option>
-            <option value="FIR" {% if filters.type == "FIR" %}selected{% endif %}>FIR</option>
-            <option value="WITNESS_STATEMENT" {% if filters.type == "WITNESS_STATEMENT" %}selected{% endif %}>Witness Statement</option>
-            <option value="CHARGE_SHEET" {% if filters.type == "CHARGE_SHEET" %}selected{% endif %}>Charge Sheet</option>
-            <option value="FORENSIC_REPORT" {% if filters.type == "FORENSIC_REPORT" %}selected{% endif %}>Forensic Report</option>
-        </select>
-        <input type="date" name="from" value="{{ filters.from }}">
-        <input type="date" name="to" value="{{ filters.to }}">
-        <button type="submit">Filter</button>
+    <form method="get" class="filters" aria-label="Filter documents">
+        <div class="filter-field">
+            <label for="filter_case_id">Case ID</label>
+            <input id="filter_case_id" type="text" name="case_id" placeholder="e.g. CASE-2026-0142" value="{{ filters.case_id }}">
+        </div>
+        <div class="filter-field">
+            <label for="filter_type">Document type</label>
+            <select id="filter_type" name="type">
+                <option value="">All types</option>
+                <option value="FIR" {% if filters.type == "FIR" %}selected{% endif %}>FIR</option>
+                <option value="WITNESS_STATEMENT" {% if filters.type == "WITNESS_STATEMENT" %}selected{% endif %}>Witness Statement</option>
+                <option value="CHARGE_SHEET" {% if filters.type == "CHARGE_SHEET" %}selected{% endif %}>Charge Sheet</option>
+                <option value="FORENSIC_REPORT" {% if filters.type == "FORENSIC_REPORT" %}selected{% endif %}>Forensic Report</option>
+                <option value="COURT_FILING" {% if filters.type == "COURT_FILING" %}selected{% endif %}>Court Filing</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="filter_from">From date</label>
+            <input id="filter_from" type="date" name="from" value="{{ filters.from }}">
+        </div>
+        <div class="filter-field">
+            <label for="filter_to">To date</label>
+            <input id="filter_to" type="date" name="to" value="{{ filters.to }}">
+        </div>
+        <button type="submit">Apply filters</button>
     </form>
 
-    <table>
-        <thead>
-        <tr>
-            <th>Document ID</th>
-            <th>Case ID</th>
-            <th>Title</th>
-            <th>Type</th>
-            <th>Uploaded By</th>
-            <th>Uploaded At</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        {% for doc in documents %}
+    <div class="table-wrap">
+        <table>
+            <thead>
             <tr>
-                <td>{{ doc.documentId }}</td>
-                <td><a href="{% url 'dashboard:case_detail' doc.caseId %}">{{ doc.caseId }}</a></td>
-                <td>{{ doc.title }}</td>
-                <td>{{ doc.documentType }}</td>
-                <td>{{ doc.uploadedBy }}</td>
-                <td>{{ doc.uploadedAt }}</td>
-                <td class="actions">
-                    <a href="{% url 'dashboard:edit_document' doc.documentId %}">Edit</a>
-                    <a href="{% url 'dashboard:verify_document' doc.documentId %}">Verify</a>
-                    <a href="{% url 'dashboard:ai_document_analysis' doc.documentId %}" class="mind-btn">Evidentia Mind</a>
-                    <a href="{% url 'dashboard:delete_document' doc.documentId %}" class="danger-link">Delete</a>
-                </td>
+                <th>Document ID</th>
+                <th>Case ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Uploaded by</th>
+                <th>Uploaded at</th>
+                <th>Actions</th>
             </tr>
+            </thead>
+            <tbody>
+            {% for doc in documents %}
+                <tr>
+                    <td class="mono">{{ doc.documentId }}</td>
+                    <td class="mono"><a href="{% url 'dashboard:case_detail' doc.caseId %}">{{ doc.caseId }}</a></td>
+                    <td>{{ doc.title }}</td>
+                    <td><span class="badge badge-type">{{ doc.documentType }}</span></td>
+                    <td>{{ doc.uploadedBy }}</td>
+                    <td class="mono">{{ doc.uploadedAt }}</td>
+                    <td class="actions">
+                        <a href="{% url 'dashboard:edit_document' doc.documentId %}">Edit</a>
+                        <a href="{% url 'dashboard:verify_document' doc.documentId %}">Verify</a>
+                        <a href="{% url 'dashboard:ai_document_analysis' doc.documentId %}" class="mind-btn">Evidentia Mind</a>
+                        <a href="{% url 'dashboard:delete_document' doc.documentId %}" class="danger-link">Delete</a>
+                    </td>
+                </tr>
             {% empty %}
-            <tr><td colspan="7">No documents match the current filters.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+                <tr><td colspan="7" class="empty-cell">No documents match the current filters.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

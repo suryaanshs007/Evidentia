@@ -341,7 +341,7 @@ def ai_document_analysis(request, document_id):
         except api_client.SpringBootPermissionError:
             error = "You do not have permission to analyze this document."
         except api_client.SpringBootAPIError:
-            error = "Could not reach the document service, or the AI call failed. Is Spring Boot running, and is the OpenRouter key configured?"
+            error = "Could not reach the document service, or the AI call failed. Verify Spring Boot is running and your AI provider key (Groq or OpenRouter) is configured."
     else:
         try:
             analysis = api_client.get_document_analysis(document_id, auth=auth)

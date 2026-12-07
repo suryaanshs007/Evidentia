@@ -1,69 +1,107 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Evidentia Mind - Evidentia{% endblock %}
+{% block title %}Evidentia Mind — Document {{ document_id }}{% endblock %}
 
 {% block content %}
-    <h1>Evidentia Mind</h1>
-    <p>Document ID: {{ document_id }}</p>
+    <a class="back-link" href="{% url 'dashboard:document_list' %}">&larr; Back to Documents</a>
+
+    <div class="page-header">
+        <div class="page-header-meta">
+            <p class="section-label">Verbatim Document Review</p>
+            <h1>Evidentia Mind</h1>
+            <p class="muted-text">Document <span class="mono">{{ document_id }}</span>{% if analysis.analyzedAt %} &middot; Last analyzed <span class="mono">{{ analysis.analyzedAt }}</span>{% endif %}</p>
+        </div>
+        <form method="post" id="mindRunForm">
+            {% csrf_token %}
+            <button type="submit" class="mind" id="mindRunBtn">
+                {% if analysis %}Re-run analysis{% else %}Run analysis{% endif %}
+            </button>
+        </form>
+    </div>
 
     {% if error %}
-        <div class="message-error">{{ error }}</div>
+        <div class="message-error" role="alert">{{ error }}</div>
     {% endif %}
-
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit" class="mind">{% if analysis %}Re-run Analysis{% else %}Run Analysis{% endif %}</button>
-    </form>
 
     {% if analysis %}
-        <div class="mind-results">
-
-            <h2>Summary</h2>
+        <section class="mind-summary-card" aria-labelledby="mind-summary-heading">
+            <h2 id="mind-summary-heading">Executive Summary</h2>
             <p>{{ analysis.summary }}</p>
+        </section>
 
-            <h2>Key Dates</h2>
-            {% if analysis.keyDates %}
-                <table>
-                    <thead><tr><th>Date</th><th>Context</th></tr></thead>
-                    <tbody>
-                    {% for item in analysis.keyDates %}
-                        <tr><td>{{ item.date }}</td><td>&ldquo;{{ item.context }}&rdquo;</td></tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p class="mind-empty">No dates flagged.</p>
-            {% endif %}
+        <div class="mind-grid">
+            <section class="mind-panel" aria-labelledby="mind-dates-heading">
+                <div class="mind-panel-head">
+                    <h2 id="mind-dates-heading">Key Dates</h2>
+                    <span class="mind-count">{{ analysis.keyDates|length }} verified</span>
+                </div>
+                {% if analysis.keyDates %}
+                    <ul class="mind-list">
+                        {% for item in analysis.keyDates %}
+                            <li>
+                                <div class="mind-item-key mono">{{ item.date }}</div>
+                                <p class="mind-quote">&ldquo;{{ item.context }}&rdquo;</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="mind-empty">No dates verified in document text.</p>
+                {% endif %}
+            </section>
 
-            <h2>Key Parties</h2>
-            {% if analysis.keyParties %}
-                <table>
-                    <thead><tr><th>Name</th><th>Context</th></tr></thead>
-                    <tbody>
-                    {% for item in analysis.keyParties %}
-                        <tr><td>{{ item.name }}</td><td>&ldquo;{{ item.context }}&rdquo;</td></tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p class="mind-empty">No parties flagged.</p>
-            {% endif %}
-
-            <h2>Flagged Details / Fine Print</h2>
-            {% if analysis.flaggedClauses %}
-                <table>
-                    <thead><tr><th>Quote</th><th>Why it matters</th></tr></thead>
-                    <tbody>
-                    {% for item in analysis.flaggedClauses %}
-                        <tr><td>&ldquo;{{ item.quote }}&rdquo;</td><td>{{ item.concern }}</td></tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            {% else %}
-                <p class="mind-empty">Nothing flagged.</p>
-            {% endif %}
-
+            <section class="mind-panel" aria-labelledby="mind-parties-heading">
+                <div class="mind-panel-head">
+                    <h2 id="mind-parties-heading">Key Parties</h2>
+                    <span class="mind-count">{{ analysis.keyParties|length }} verified</span>
+                </div>
+                {% if analysis.keyParties %}
+                    <ul class="mind-list">
+                        {% for item in analysis.keyParties %}
+                            <li>
+                                <div class="mind-item-key">{{ item.name }}</div>
+                                <p class="mind-quote">&ldquo;{{ item.context }}&rdquo;</p>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="mind-empty">No parties verified in document text.</p>
+                {% endif %}
+            </section>
         </div>
+
+        <section class="mind-panel" aria-labelledby="mind-clauses-heading">
+            <div class="mind-panel-head">
+                <h2 id="mind-clauses-heading">Flagged Details &amp; Fine Print</h2>
+                <span class="mind-count">{{ analysis.flaggedClauses|length }} verified</span>
+            </div>
+            {% if analysis.flaggedClauses %}
+                <div>
+                    {% for item in analysis.flaggedClauses %}
+                        <div class="clause-item">
+                            <blockquote class="clause-quote">&ldquo;{{ item.quote }}&rdquo;</blockquote>
+                            <p class="clause-concern">{{ item.concern }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="mind-empty">No fine-print clauses flagged for this document.</p>
+            {% endif %}
+        </section>
     {% else %}
-        <p class="mind-empty">No analysis has been run yet for this document.</p>
+        <div class="mind-panel">
+            <p class="mind-empty">No analysis has been run for this document yet. Select &ldquo;Run analysis&rdquo; above to extract verbatim dates, parties, and review flags.</p>
+        </div>
     {% endif %}
+
+    <script>
+        (function() {
+            var form = document.getElementById('mindRunForm');
+            var btn = document.getElementById('mindRunBtn');
+            if (form && btn) {
+                form.addEventListener('submit', function() {
+                    btn.disabled = true;
+                    btn.textContent = 'Analyzing document…';
+                });
+            }
+        })();
+    </script>
 {% endblock %}

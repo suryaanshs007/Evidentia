@@ -1,36 +1,46 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Audit Log - Evidentia{% endblock %}
+{% block title %}Audit Log — Evidentia{% endblock %}
 
 {% block content %}
-<h1>Audit Log</h1>
+    <div class="page-header">
+        <div class="page-header-meta">
+            <p class="section-label">Tamper-Evident Ledger</p>
+            <h1>Audit Log</h1>
+        </div>
+    </div>
 
-<form method="get" class="filters">
-    <input type="text" name="case_id" placeholder="Filter by Case ID" value="{{ case_id }}">
-    <button type="submit">Filter</button>
-</form>
+    <form method="get" class="filters" aria-label="Filter audit log">
+        <div class="filter-field">
+            <label for="audit_case_id">Filter by Case ID</label>
+            <input id="audit_case_id" type="text" name="case_id" placeholder="e.g. CASE-2026-0142" value="{{ case_id }}">
+        </div>
+        <button type="submit">Apply filter</button>
+    </form>
 
-<table>
-    <thead>
-        <tr>
-            <th>When</th>
-            <th>Action</th>
-            <th>Performed By</th>
-            <th>Document</th>
-            <th>Case</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for entry in entries %}
-        <tr>
-            <td>{{ entry.performedAt }}</td>
-            <td>{{ entry.action }}</td>
-            <td>{{ entry.performedBy }}</td>
-            <td>{{ entry.documentId }}</td>
-            <td><a href="{% url 'dashboard:case_detail' entry.caseId %}">{{ entry.caseId }}</a></td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="5">No audit entries found.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>When</th>
+                <th>Action</th>
+                <th>Performed by</th>
+                <th>Document</th>
+                <th>Case</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for entry in entries %}
+                <tr>
+                    <td class="mono">{{ entry.performedAt }}</td>
+                    <td class="mono">{{ entry.action }}</td>
+                    <td>{{ entry.performedBy }}</td>
+                    <td class="mono">{{ entry.documentId }}</td>
+                    <td class="mono"><a href="{% url 'dashboard:case_detail' entry.caseId %}">{{ entry.caseId }}</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5" class="empty-cell">No audit entries found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}
