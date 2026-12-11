@@ -42,6 +42,9 @@ spring-boot-service/document-backups
 
 
 spring-boot-service/src/main/resources/application.properties
+.env
+.env.*
+!.env.example
 
 
 .idea/
@@ -61,8 +64,10 @@ EvidentiaHandbook.pdf
 #dont want to track my agent.md for now
 AGENTS.md
 
-# personal Mac launcher and its runtime state (chain data, seed, keys, logs)
-start-evidentia.sh
+# Local startup/shutdown scripts and runtime state (chain data, seed, keys, logs)
+/start-evidentia.sh
+/stop-evidentia.sh
+/shutdown-evidentia.sh
 .evidentia-dev/
 
 # personal review notes, kept local only

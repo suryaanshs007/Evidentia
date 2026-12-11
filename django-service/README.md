@@ -23,7 +23,9 @@ python manage.py migrate
 ```
 python manage.py runserver
 ```
-The dashboard starts on `http://localhost:8000`.
+The dashboard starts on `http://localhost:8000`. Set `DJANGO_SECRET_KEY` to a
+local random secret to keep sessions valid across restarts. If `DJANGO_DEBUG=false`,
+`DJANGO_SECRET_KEY` is required; do not commit it.
 
 ## Stub mode vs real API
 

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
@@ -201,12 +202,7 @@ public class DocumentService {
             throw new RuntimeException("Could not read file from disk to verify it", e);
         }
 
-        boolean matches;
-        try {
-            matches = blockchainService.verifyDocumentHash(id, currentBytes);
-        } catch (Exception e) {
-            throw new RuntimeException("Could not reach the blockchain to verify this document", e);
-        }
+        boolean matches = matchesAnchoredHash(id, currentBytes);
 
         boolean restored = false;
         String message;
@@ -215,26 +211,46 @@ public class DocumentService {
             message = "File matches the hash recorded on-chain at upload time.";
         } else if (document.getBackupFilePath() != null) {
             try {
-                Files.copy(
-                        Paths.get(document.getBackupFilePath()),
-                        Paths.get(document.getFilePath()),
-                        java.nio.file.StandardCopyOption.REPLACE_EXISTING
-                );
-                restored = true;
-                auditService.log(requester, document, "AUTO_RESTORED");
-                message = "File did NOT match the on-chain record and has been restored to its last known-good version.";
-            } catch (IOException e) {
+                byte[] backupBytes = Files.readAllBytes(Paths.get(document.getBackupFilePath()));
+                if (matchesAnchoredHash(id, backupBytes)) {
+                    restoreVerifiedBackup(Paths.get(document.getFilePath()), backupBytes);
+                    restored = true;
+                    message = "File did NOT match the on-chain record and has been restored to its last known-good version.";
+                } else {
+                    message = "Neither the file nor its backup matches the on-chain record. No restore was performed.";
+                }
+            } catch (IOException | IllegalStateException e) {
                 message = "File does NOT match the on-chain record, it may have been altered since upload. Restore from backup also failed.";
             }
         } else {
             message = "File does NOT match the on-chain record, it may have been altered since upload. No backup was available to restore from.";
         }
 
+        if (restored) {
+            auditService.log(requester, document, "AUTO_RESTORED");
+        }
         auditService.log(requester, document, "VERIFY");
 
         return new VerifyResponse(id, !matches, restored, message);
     }
 
+    private boolean matchesAnchoredHash(Long id, byte[] bytes) {
+        try {
+            return blockchainService.verifyDocumentHash(id, bytes);
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not reach the blockchain to verify this document", e);
+        }
+    }
+
+    private void restoreVerifiedBackup(Path destination, byte[] verifiedBytes) throws IOException {
+        Path staging = Files.createTempFile(destination.getParent(), ".restore-", ".tmp");
+        try {
+            Files.write(staging, verifiedBytes);
+            Files.move(staging, destination, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(staging);
+        }
+    }
 
     @Transactional
     public DocumentResponse update(Long id, UpdateDocumentRequest request, User requester) {
